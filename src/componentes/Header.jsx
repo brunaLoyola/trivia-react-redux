@@ -10,7 +10,7 @@ class Header extends Component {
     const gravatarUrl = `https://www.gravatar.com/avatar/${hash}`;
 
     return (
-      <header>
+      <header className="header">
         <img
           src={ gravatarUrl }
           alt={ `Foto do perfil de ${name}` }
