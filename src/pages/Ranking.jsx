@@ -3,8 +3,26 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 
 class Ranking extends Component {
+  constructor() {
+    super();
+    this.state = {
+      ranking: [],
+    };
+  }
+
+  componentDidMount() {
+    this.pullLocalStorage();
+  }
+
+  pullLocalStorage = () => {
+    const ranking = localStorage.getItem('ranking');
+    this.setState({ ranking });
+  };
+
   render() {
     const { history } = this.props;
+    const { ranking } = this.state;
+    console.log(ranking);
     return (
       <div>
         <h1 data-testid="ranking-title">Ranking</h1>
