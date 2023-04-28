@@ -15,7 +15,9 @@ class Ranking extends Component {
   }
 
   pullLocalStorage = () => {
-    const ranking = localStorage.getItem('ranking');
+    const retorno = JSON.parse(localStorage.getItem('ranking'));
+    console.log(retorno);
+    const ranking = retorno.sort((a, b) => b.score - a.score);
     this.setState({ ranking });
   };
 
@@ -26,6 +28,18 @@ class Ranking extends Component {
     return (
       <div>
         <h1 data-testid="ranking-title">Ranking</h1>
+        {
+          ranking.map((elemento, index) => (
+            <div key={ index }>
+              <img
+                src={ elemento.picture }
+                alt={ `Foto do perfil de ${elemento.name}` }
+              />
+              <p data-testid={ `player-name-${index}` }>{elemento.name}</p>
+              <p data-testid={ `player-score-${index}` }>{elemento.score}</p>
+            </div>
+          ))
+        }
         <button
           data-testid="btn-go-home"
           onClick={ () => history.push('/') }

@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import Header from '../componentes/Header';
+import { gravatarUrlPush } from '../service/fetchGravatar';
 
 class Feedback extends Component {
   componentDidMount() {
@@ -20,8 +21,9 @@ class Feedback extends Component {
   };
 
   pushLocalStorage = () => {
-    const { name, score, gravatarUrl } = this.props;
-    const ranking = { nome: name, score, picture: gravatarUrl };
+    const { name, score, email } = this.props;
+    const gravatarUrl = gravatarUrlPush(email);
+    const ranking = { name, score, picture: gravatarUrl };
     let arrayRanking = [];
 
     if (JSON.parse(localStorage.getItem('ranking')) !== null) {
@@ -71,18 +73,17 @@ class Feedback extends Component {
 
 Feedback.propTypes = {
   name: PropTypes.string.isRequired,
-  gravatarUrl: PropTypes.string.isRequired,
+  email: PropTypes.string.isRequired,
   score: PropTypes.number.isRequired,
   history: PropTypes.shape().isRequired,
   assertions: PropTypes.number.isRequired,
-
 };
 
 const mapStateToProps = (state) => ({
   name: state.userReducer.name,
+  email: state.userReducer.email,
   score: state.player.score,
   assertions: state.player.assertions,
-  gravatarUrl: state.gravatar.gravatarEmail,
 });
 
 export default connect(mapStateToProps)(Feedback);

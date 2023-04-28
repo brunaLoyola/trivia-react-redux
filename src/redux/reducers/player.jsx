@@ -1,4 +1,4 @@
-import { CREATE_PLAYER } from '../actions/playerActions';
+import { CREATE_PLAYER, RESTART } from '../actions/playerActions';
 
 const INITIAL_STATE = ({
   name: '',
@@ -16,6 +16,12 @@ const player = (state = INITIAL_STATE, { type, payload }) => {
       assertions: state.assertions + payload.assertions,
       score: state.score + payload.score,
       gravatarEmail: payload.gravatarEmail,
+    };
+  case RESTART:
+    return {
+      ...state,
+      assertions: 0,
+      score: 0,
     };
   default:
     return state;
