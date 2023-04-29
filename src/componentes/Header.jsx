@@ -1,13 +1,13 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import md5 from 'crypto-js/md5';
 import PropTypes from 'prop-types';
+import { gravatarUrlPush } from '../service/fetchGravatar';
 
 class Header extends Component {
   render() {
-    const { name, email, score } = this.props;
-    const hash = md5(email).toString();
-    const gravatarUrl = `https://www.gravatar.com/avatar/${hash}`;
+    const { name, score, email } = this.props;
+
+    const gravatarUrl = gravatarUrlPush(email);
 
     return (
       <header>

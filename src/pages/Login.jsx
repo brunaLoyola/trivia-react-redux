@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { createUser } from '../redux/actions/userActions';
 import { fetchTrivia } from '../service/fetchTrivia';
+import { restart } from '../redux/actions/playerActions';
 
 class Login extends Component {
   state = {
@@ -10,6 +11,11 @@ class Login extends Component {
     email: '',
     disabled: true,
   };
+
+  componentDidMount() {
+    const { dispatch } = this.props;
+    dispatch(restart());
+  }
 
   handleChange = ({ target }) => {
     const { name, value } = target;
