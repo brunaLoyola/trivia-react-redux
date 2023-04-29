@@ -10,7 +10,7 @@ class Header extends Component {
     const gravatarUrl = gravatarUrlPush(email);
 
     return (
-      <header>
+      <header className="header">
         <img
           src={ gravatarUrl }
           alt={ `Foto do perfil de ${name}` }
